@@ -75,8 +75,9 @@ const BANK=[
 {c:"sports",q:"كم نقطة تُحتسب للتسديدة من خارج قوس الثلاث نقاط في كرة السلة؟",e:"How many points is a shot worth from beyond the three-point line in basketball?",a:["1","2","3","4"],en:["1","2","3","4"],k:2,why:"تُحتسب ثلاث نقاط للتسديدة الناجحة من خارج القوس.",whyEn:"A successful shot from beyond the arc is worth three points."}
 ];
 const CAT={science:["العلوم","Science"],geography:["الجغرافيا","Geography"],technology:["التكنولوجيا","Technology"],history:["التاريخ","History"],sports:["الرياضة","Sports"]};
-const $=id=>document.getElementById(id);let lang="ar",category=(["all","science","geography","technology","history","sports"].includes(sharedCategory)?sharedCategory:"all"),questions=[],index=0,score=0,seconds=15,timer=null,locked=false,seed=0,player="Player",lastResult=null;
+const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);const challengeSeed=params.get("challenge");const sharedCategory=params.get("category");const isChallenge=!!challengeSeed;
+let lang="ar",category=(["all","science","geography","technology","history","sports"].includes(sharedCategory)?sharedCategory:"all"),questions=[],index=0,score=0,seconds=15,timer=null,locked=false,seed=0,player="Player",lastResult=null;
 function t(ar,en){return lang==="ar"?ar:en}
 function seededRandom(s){let x=s||1;return()=>{x+=0x6D2B79F5;let z=x;z=Math.imul(z^z>>>15,z|1);z^=z+Math.imul(z^z>>>7,z|61);return((z^z>>>14)>>>0)/4294967296}}
 function shuffle(list,rng){let a=[...list];for(let i=a.length-1;i>0;i--){let j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
